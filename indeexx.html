@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Giveaway Kuota Internet 🎉</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      min-height: 100vh;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .stars {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2s infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.2; }
+      to   { opacity: 1; }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.05); }
+    }
+
+    header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 40px 20px 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #f7971e, #ffd200);
+      color: #222;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 18px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      animation: pulse 2s infinite;
+    }
+    h1 {
+      font-size: clamp(28px, 6vw, 52px);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    h1 span {
+      background: linear-gradient(90deg, #f7971e, #ffd200, #ff6ec4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    header p {
+      margin-top: 12px;
+      font-size: 16px;
+      color: #ccc;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .countdown-section {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin: 30px auto;
+    }
+    .countdown-section p {
+      font-size: 13px;
+      color: #aaa;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .time-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px;
+      padding: 16px 20px;
+      min-width: 75px;
+    }
+    .time-box .num {
+      font-size: 34px;
+      font-weight: 800;
+      color: #ffd200;
+    }
+    .time-box .lbl {
+      font-size: 11px;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .prizes {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+    }
+    .prizes h2 {
+      text-align: center;
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: #ffd200;
+    }
+    .prize-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .prize-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 24px 18px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .prize-card:hover { transform: translateY(-5px); }
+    .prize-card.featured { border-color: #ffd200; box-shadow: 0 0 28px rgba(255,210,0,0.2); }
+    .prize-card .icon { font-size: 44px; margin-bottom: 10px; }
+    .prize-card .ptitle { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .prize-card .pdesc { font-size: 13px; color: #bbb; margin-bottom: 10px; }
+    .prize-card .quota {
+      display: inline-block;
+      background: linear-gradient(90deg, #f7971e, #ffd200);
+      color: #222;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 4px 14px;
+      border-radius: 50px;
+    }
+
+    .participant-bar {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin-bottom: 36px;
+      padding: 0 20px;
+    }
+    .participant-bar p { font-size: 14px; color: #aaa; margin-bottom: 10px; }
+    .progress-wrap {
+      max-width: 400px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50px;
+      height: 10px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f7971e, #ffd200);
+      border-radius: 50px;
+      width: 0%;
+      transition: width 2s ease;
+    }
+    .count-text { margin-top: 8px; font-weight: 700; font-size: 15px; color: #ffd200; }
+
+    .form-section {
+      position: relative;
+      z-index: 1;
+      max-width: 540px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+    }
+    .form-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 24px;
+      padding: 34px 30px;
+    }
+    .form-box h2 { text-align: center; font-size: 21px; margin-bottom: 6px; }
+    .form-box .sub { text-align: center; font-size: 13px; color: #bbb; margin-bottom: 26px; }
+
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; color: #ccc; margin-bottom: 6px; font-weight: 600; }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 13px 16px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border 0.3s;
+    }
+    .form-group input::placeholder { color: #888; }
+    .form-group input:focus,
+    .form-group select:focus { border-color: #ffd200; }
+    .form-group select option { background: #302b63; }
+
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: #bbb;
+      margin-bottom: 22px;
+    }
+    .terms input { width: auto; margin-top: 3px; }
+    .terms a { color: #ffd200; text-decoration: none; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(90deg, #f7971e, #ffd200);
+      color: #111;
+      font-size: 16px;
+      font-weight: 800;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-submit:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 24px rgba(247,151,30,0.5);
+    }
+
+    /* SUCCESS */
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+    .success-msg .big-icon { font-size: 60px; margin-bottom: 14px; }
+    .success-msg h3 { font-size: 22px; color: #ffd200; margin-bottom: 8px; }
+    .success-msg p { color: #bbb; font-size: 14px; }
+
+    .btn-prank {
+      margin-top: 24px;
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(90deg, #00c853, #69f0ae);
+      color: #111;
+      font-size: 15px;
+      font-weight: 800;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      animation: pulse 1.5s infinite;
+      line-height: 1.4;
+    }
+
+    /* PRANK OVERLAY */
+    #prankOverlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #000;
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    #prankOverlay img {
+      max-width: 100%;
+      max-height: 88vh;
+      object-fit: contain;
+    }
+    #prankOverlay button {
+      margin-top: 16px;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 10px 28px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: #555;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<header>
+  <div class="badge">🎉 Event Terbatas · Gratis 100%</div>
+  <h1>Giveaway <span>Kuota Internet</span><br/>Gratis Untuk Kamu!</h1>
+  <p>Daftarkan diri kamu dan menangkan kuota internet hingga <strong>100GB</strong> dari berbagai provider pilihan!</p>
+</header>
+
+<div class="countdown-section">
+  <p>⏳ Giveaway berakhir dalam</p>
+  <div class="countdown">
+    <div class="time-box"><div class="num" id="days">00</div><div class="lbl">Hari</div></div>
+    <div class="time-box"><div class="num" id="hours">00</div><div class="lbl">Jam</div></div>
+    <div class="time-box"><div class="num" id="minutes">00</div><div class="lbl">Menit</div></div>
+    <div class="time-box"><div class="num" id="seconds">00</div><div class="lbl">Detik</div></div>
+  </div>
+</div>
+
+<div class="prizes">
+  <h2>🏆 Hadiah Giveaway</h2>
+  <div class="prize-grid">
+    <div class="prize-card">
+      <div class="icon">🥉</div>
+      <div class="ptitle">Juara 3</div>
+      <div class="pdesc">Kuota harian santai</div>
+      <span class="quota">10 GB</span>
+    </div>
+    <div class="prize-card featured">
+      <div class="icon">🥇</div>
+      <div class="ptitle">Juara 1</div>
+      <div class="pdesc">Kuota jumbo 1 bulan!</div>
+      <span class="quota">100 GB</span>
+    </div>
+    <div class="prize-card">
+      <div class="icon">🥈</div>
+      <div class="ptitle">Juara 2</div>
+      <div class="pdesc">Kuota belajar & hiburan</div>
+      <span class="quota">50 GB</span>
+    </div>
+  </div>
+</div>
+
+<div class="participant-bar">
+  <p>👥 Slot yang sudah terisi</p>
+  <div class="progress-wrap">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+  <div class="count-text"><span id="participantCount">0</span> / 500 Slot</div>
+</div>
+
+<div class="form-section">
+  <div class="form-box">
+
+    <div id="formContent">
+      <h2>📋 Daftar Sekarang</h2>
+      <p class="sub">Isi data dengan benar. Pemenang dihubungi via WhatsApp.</p>
+      <form id="giveawayForm" onsubmit="submitForm(event)">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="nama" placeholder="Masukkan nama lengkap" required />
+        </div>
+        <div class="form-group">
+          <label>Nomor WhatsApp</label>
+          <input type="tel" id="wa" placeholder="Contoh: 08123456789" required />
+        </div>
+        <div class="form-group">
+          <label>Provider Favorit</label>
+          <select id="provider" required>
+            <option value="" disabled selected>Pilih provider</option>
+            <option>Telkomsel</option>
+            <option>Indosat Ooredoo</option>
+            <option>XL Axiata</option>
+            <option>Smartfren</option>
+            <option>Tri (3)</option>
+            <option>By.U</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Kota / Kabupaten</label>
+          <input type="text" id="kota" placeholder="Kota kamu tinggal" required />
+        </div>
+        <div class="terms">
+          <input type="checkbox" id="agree" required />
+          <label for="agree">Saya setuju dengan <a href="#">syarat & ketentuan</a> giveaway ini.</label>
+        </div>
+        <button type="submit" class="btn-submit">🎁 IKUT GIVEAWAY SEKARANG</button>
+      </form>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-msg" id="successMsg">
+      <div class="big-icon">🎉</div>
+      <h3>Pendaftaran Berhasil!</h3>
+      <p>Kamu sudah terdaftar!<br/>Pantau terus WhatsApp kamu ya.</p>
+      <p style="color:#ffd200; font-size:13px; margin-top:10px;">Nomor Peserta: <strong id="ticketNum"></strong></p>
+
+      <button class="btn-prank" onclick="showPrank()">
+        🏆 Kamu telah memenangkan<br/>Giveaway Kuota dari Novan Firadi!<br/>👆 Klik untuk ambil hadiahmu!
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- PRANK OVERLAY -->
+<div id="prankOverlay">
+  <img src="https://i.ibb.co/v6wDN8Jt/IMG-20260610-154115.jpg alt="prank" />
+  <button onclick="document.getElementById('prankOverlay').style.display='none'">✕ Tutup</button>
+</div>
+
+<footer>
+  &copy; 2026 Giveaway Kuota · by Novan Firadi · Semua hadiah valid & nyata.
+</footer>
+
+<script>
+  // STARS
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.classList.add('star');
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top  = Math.random() * 100 + '%';
+    s.style.animationDelay = (Math.random() * 3) + 's';
+    const size = (Math.random() * 3 + 1) + 'px';
+    s.style.width = s.style.height = size;
+    starsEl.appendChild(s);
+  }
+
+  // COUNTDOWN (7 hari dari sekarang)
+  const endDate = new Date();
+  endDate.setDate(endDate.getDate() + 7);
+  function updateCountdown() {
+    const diff = endDate - new Date();
+    if (diff <= 0) return;
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('days').textContent    = String(d).padStart(2,'0');
+    document.getElementById('hours').textContent   = String(h).padStart(2,'0');
+    document.getElementById('minutes').textContent = String(m).padStart(2,'0');
+    document.getElementById('seconds').textContent = String(s).padStart(2,'0');
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // PROGRESS BAR
+  let count = 347;
+  setTimeout(() => {
+    document.getElementById('participantCount').textContent = count;
+    document.getElementById('progressFill').style.width = (count / 500 * 100) + '%';
+  }, 500);
+
+  // FORM SUBMIT
+  function submitForm(e) {
+    e.preventDefault();
+    const btn = document.querySelector('.btn-submit');
+    btn.textContent = '⏳ Mendaftarkan...';
+    btn.disabled = true;
+    setTimeout(() => {
+      count++;
+      document.getElementById('participantCount').textContent = count;
+      document.getElementById('progressFill').style.width = (count / 500 * 100) + '%';
+      const ticket = 'GKI-' + Math.floor(10000 + Math.random() * 90000);
+      document.getElementById('ticketNum').textContent = ticket;
+      document.getElementById('formContent').style.display = 'none';
+      document.getElementById('successMsg').style.display  = 'block';
+    }, 1800);
+  }
+
+  // PRANK
+  function showPrank() {
+    document.getElementById('prankOverlay').style.display = 'flex';
+  }
+</script>
+</body>
+</html>
